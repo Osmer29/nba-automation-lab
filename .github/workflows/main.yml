@@ -1,0 +1,25 @@
+name: Limpieza de Cancha Selectiva
+
+on: [push]
+
+jobs:
+  mantenimiento:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Escaneando la cancha
+        run: |
+          echo "Buscando archivos temporales..."
+          touch temporal_botella_agua.txt
+          touch sistema_reloj_partido.sys
+
+      - name: Ejecutando limpieza inteligente
+        run: |
+          echo "Revisando etiquetas..."
+          for file in *; do
+            if [[ $file == sistema_* ]]; then
+              echo "⚠️ $file es JUGADOR FRANQUICIA. No tocar."
+            else
+              echo "🧹 Eliminando $file (Residuo de entrenamiento)"
+              rm $file
+            fi
+          done
